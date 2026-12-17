@@ -11,12 +11,20 @@ const BOT_USERNAME = "PremiumNestNG_bot";
 const SUPPORT = "@anointedhubbot";
 
 const PLANS = {
-  "3m": { name: "3 Months", naira: 26000, usdt: 16, label: "3 Months - ₦26,000 / 16 USDT" },
-  "6m": { name: "6 Months", naira: 42000, usdt: 25, label: "6 Months - ₦42,000 / 25 USDT" },
-  "12m": { name: "12 Months", naira: 68000, usdt: 42, label: "12 Months - ₦68,000 / 42 USDT" }
+  "3m": { name: "3 Months Premium", naira: 26000, usdt: 16, label: "3 Months - ₦26,000 / 16 USDT" },
+  "6m": { name: "6 Months Premium", naira: 42000, usdt: 25, label: "6 Months - ₦42,000 / 25 USDT" },
+  "12m": { name: "12 Months Premium", naira: 68000, usdt: 42, label: "12 Months - ₦68,000 / 42 USDT" }
 };
 
-const NAIRA_BANK = "【entity-OPay¦canonical_name=OPay】";
+const STAR_PLANS = {
+  "s50": { name: "50 Stars", naira: 2500, usdt: 2, label: "50 Stars - ₦2,500 / 2 USDT" },
+  "s100": { name: "100 Stars", naira: 4500, usdt: 3, label: "100 Stars - ₦4,500 / 3 USDT" },
+  "s250": { name: "250 Stars", naira: 10500, usdt: 7, label: "250 Stars - ₦10,500 / 7 USDT" },
+  "s500": { name: "500 Stars", naira: 19500, usdt: 13, label: "500 Stars - ₦19,500 / 13 USDT" },
+  "s1000": { name: "1000 Stars", naira: 37000, usdt: 24, label: "1000 Stars - ₦37,000 / 24 USDT" }
+};
+
+const NAIRA_BANK = " 【entity-OPay¦canonical_name=OPay】";
 const NAIRA_NUMBER = "6495685019";
 const NAIRA_NAME = "ANUINTED IFECHIDERE ACHILEFU";
 const USDT_WALLET = "UQA2ADwimq9OdPz9Lo_YTkYmj4zYvv8XMqaSXtLPyVdLGJmk";
@@ -24,15 +32,16 @@ const USDT_WALLET = "UQA2ADwimq9OdPz9Lo_YTkYmj4zYvv8XMqaSXtLPyVdLGJmk";
 function kbMain(isAdmin) {
   let kb = [
     [{ text: "⭐ Get Premium", callback_data: "buy" }, { text: "💎 Plans", callback_data: "plans" }],
-    [{ text: "📦 My Orders", callback_data: "my_orders" }, { text: "❓ How To Buy", callback_data: "howto" }],
-    [{ text: "🆘 Support", url: "https://t.me/anointedhubbot" }, { text: "📢 Channel", url: "https://t.me/PremiumNestNG" }]
+    [{ text: "⭐ Buy Stars", callback_data: "stars" }, { text: "📦 My Orders", callback_data: "my_orders" }],
+    [{ text: "🆘 Support", url: "https://t.me/anointedhubbot" }, { text: "❓ How To Buy", callback_data: "howto" }],
+    [{ text: "📢 Channel", url: "https://t.me/PremiumNestNG" }]
   ];
   if (isAdmin) kb.push([{ text: "🔐 Admin", callback_data: "admin" }]);
   return { inline_keyboard: kb };
 }
 
 function txtMain(name) {
-  return "<b>💎 PremiumNest</b>\n\nHi " + name + " 👋\n\nGet <b>Telegram Premium</b> fast, cheap & safe.\n\n<b>✅ Instant Delivery After Payment Verified</b>\n<b>✅ 100% Real Premium From Telegram</b>\n<b>✅ 24/7 Support</b>\n\n<blockquote>Tap <b>⭐ Get Premium</b> to start.</blockquote>";
+  return "<b>💎 PremiumNest</b>\n\nHi " + name + " 👋\n\nGet <b>Telegram Premium</b> & <b>Telegram Stars</b> fast, cheap & safe.\n\n<b>✅ Instant Delivery After Payment Verified</b>\n<b>✅ 100% Real Premium & Stars</b>\n<b>✅ 24/7 Support</b>\n\n<blockquote>Tap <b>⭐ Get Premium</b> or <b>⭐ Buy Stars</b> to start.</blockquote>";
 }
 
 function kbPlans() {
@@ -41,17 +50,33 @@ function kbPlans() {
       [{ text: "💎 3 Months - ₦26,000", callback_data: "plan_3m" }],
       [{ text: "💎 6 Months - ₦42,000", callback_data: "plan_6m" }],
       [{ text: "💎 12 Months - ₦68,000", callback_data: "plan_12m" }],
+      [{ text: "⭐ Buy Stars", callback_data: "stars" }],
       [{ text: "Back", callback_data: "back" }]
     ]
   };
 }
 
-function kbPay(planKey) {
+function kbStars() {
   return {
     inline_keyboard: [
-      [{ text: "🇳🇬 Pay with Naira", callback_data: "pay_naira_" + planKey }],
-      [{ text: "💵 Pay with USDT", callback_data: "pay_usdt_" + planKey }],
-      [{ text: "Back", callback_data: "plans" }]
+      [{ text: "⭐ 50 Stars - ₦2,500", callback_data: "star_s50" }],
+      [{ text: "⭐ 100 Stars - ₦4,500", callback_data: "star_s100" }],
+      [{ text: "⭐ 250 Stars - ₦10,500", callback_data: "star_s250" }],
+      [{ text: "⭐ 500 Stars - ₦19,500", callback_data: "star_s500" }],
+      [{ text: "⭐ 1000 Stars - ₦37,000", callback_data: "star_s1000" }],
+      [{ text: "Back", callback_data: "back" }]
+    ]
+  };
+}
+
+function kbPay(planKey, isStar) {
+  let prefix = isStar ? "pay_star_naira_" : "pay_naira_";
+  let prefix2 = isStar ? "pay_star_usdt_" : "pay_usdt_";
+  return {
+    inline_keyboard: [
+      [{ text: "🇳🇬 Pay with Naira", callback_data: prefix + planKey }],
+      [{ text: "💵 Pay with USDT", callback_data: prefix2 + planKey }],
+      [{ text: "Back", callback_data: isStar ? "stars" : "plans" }]
     ]
   };
 }
@@ -82,11 +107,11 @@ module.exports = async (req, res) => {
     const ans = (id, t) => call(TOKEN, "answerCallbackQuery", { callback_query_id: id, text: t || "" });
     const isAdmin = (id) => String(id) === String(ADMIN_ID);
 
-    function newOrder(userId, planKey, method) {
+    function newOrder(userId, planKey, method, isStar) {
       DB.orderId++;
       const oid = "ORD" + DB.orderId;
-      const plan = PLANS[planKey];
-      DB.orders[oid] = { id: oid, userId: userId, plan: plan.name, planKey: planKey, naira: plan.naira, usdt: plan.usdt, method: method, status: "waiting_payment", time: Date.now() };
+      const plan = isStar ? STAR_PLANS[planKey] : PLANS[planKey];
+      DB.orders[oid] = { id: oid, userId: userId, plan: plan.name, planKey: planKey, naira: plan.naira, usdt: plan.usdt, method: method, status: "waiting_payment", time: Date.now(), type: isStar ? "Stars" : "Premium" };
       return oid;
     }
 
@@ -106,8 +131,8 @@ module.exports = async (req, res) => {
         if (order) {
           order.status = "waiting_verify";
           order.receipt = m.photo[m.photo.length - 1].file_id;
-          await send(chatId, "<b>⏳ Receipt Received!</b>\n\nOrder: <code>" + oid + "</code>\nPlan: " + order.plan + "\n\n<blockquote>Loading... Please wait while admin verifies your payment.\nDo NOT send again. You will get Premium immediately after admin approves.</blockquote>", { inline_keyboard: [[{ text: "📦 My Orders", callback_data: "my_orders" }], [{ text: "🆘 Support", url: "https://t.me/anointedhubbot" }]] });
-          await call(TOKEN, "sendPhoto", { chat_id: ADMIN_ID, photo: order.receipt, caption: "<b>🔔 NEW ORDER - VERIFY NOW</b>\n\nOrder: <code>" + oid + "</code>\nBuyer: " + uname + " ( <code>" + userId + "</code> )\nPlan: " + order.plan + "\nMethod: " + order.method + "\nAmount: " + (order.method === "Naira" ? "₦" + order.naira.toLocaleString() : order.usdt + " USDT"), parse_mode: "HTML", reply_markup: { inline_keyboard: [[{ text: "✅ Approve", callback_data: "approve_" + oid }, { text: "❌ Reject", callback_data: "reject_" + oid }]] } });
+          await send(chatId, "<b>⏳ Receipt Received!</b>\n\nOrder: <code>" + oid + "</code>\nItem: " + order.plan + "\n\n<blockquote>Loading... Please wait while admin verifies your payment.\nDo NOT send again. You will get it immediately after admin approves.</blockquote>", { inline_keyboard: [[{ text: "📦 My Orders", callback_data: "my_orders" }], [{ text: "🆘 Support", url: "https://t.me/anointedhubbot" }]] });
+          await call(TOKEN, "sendPhoto", { chat_id: ADMIN_ID, photo: order.receipt, caption: "<b>🔔 NEW ORDER - VERIFY NOW</b>\n\nOrder: <code>" + oid + "</code>\nType: " + order.type + "\nBuyer: " + uname + " ( <code>" + userId + "</code> )\nItem: " + order.plan + "\nMethod: " + order.method + "\nAmount: " + (order.method === "Naira" ? "₦" + order.naira.toLocaleString() : order.usdt + " USDT"), parse_mode: "HTML", reply_markup: { inline_keyboard: [[{ text: "✅ Approve", callback_data: "approve_" + oid }, { text: "❌ Reject", callback_data: "reject_" + oid }]] } });
         }
         return res.status(200).send("ok");
       }
@@ -127,14 +152,15 @@ module.exports = async (req, res) => {
         if (order) {
           order.status = "waiting_verify";
           order.note = text;
-          await send(chatId, "<b>⏳ Received!</b>\n\nOrder: <code>" + oid + "</code>\n\n<blockquote>Loading... Admin will verify now.</blockquote>", { inline_keyboard: [[{ text: "📦 My Orders", callback_data: "my_orders" }]] });
-          await send(ADMIN_ID, "<b>🔔 NEW ORDER - VERIFY</b>\n\nOrder: <code>" + oid + "</code>\nBuyer: " + uname + " ( <code>" + userId + "</code> )\nPlan: " + order.plan + "\nMethod: " + order.method + "\nNote: " + text, { inline_keyboard: [[{ text: "✅ Approve", callback_data: "approve_" + oid }, { text: "❌ Reject", callback_data: "reject_" + oid }]] });
+          await send(chatId, "<b>⏳ Received!</b>\n\nOrder: <code>" + oid + "</code>\n\n<blockquote>Loading... Admin will verify now.</blockquote>", { inline_keyboard: [[{ text: "📦 My Orders", callback_data: "my_orders" }], [{ text: "🆘 Support", url: "https://t.me/anointedhubbot" }]] });
+          await send(ADMIN_ID, "<b>🔔 NEW ORDER - VERIFY</b>\n\nOrder: <code>" + oid + "</code>\nType: " + order.type + "\nBuyer: " + uname + " ( <code>" + userId + "</code> )\nItem: " + order.plan + "\nMethod: " + order.method + "\nNote: " + text, { inline_keyboard: [[{ text: "✅ Approve", callback_data: "approve_" + oid }, { text: "❌ Reject", callback_data: "reject_" + oid }]] });
         }
         return res.status(200).send("ok");
       }
 
       if (text === "/start" || text === "/menu") { await send(chatId, txtMain(name), kbMain(isAdmin(userId))); return res.status(200).send("ok"); }
-      if (text === "/plans") { await send(chatId, "<b>💎 Choose Plan</b>\n\n<b>3 Months:</b> ₦26,000 / 16 USDT\n<b>6 Months:</b> ₦42,000 / 25 USDT\n<b>12 Months:</b> ₦68,000 / 42 USDT", kbPlans()); return res.status(200).send("ok"); }
+      if (text === "/plans") { await send(chatId, "<b>💎 Choose Premium Plan</b>\n\n<b>3 Months:</b> ₦26,000 / 16 USDT\n<b>6 Months:</b> ₦42,000 / 25 USDT\n<b>12 Months:</b> ₦68,000 / 42 USDT", kbPlans()); return res.status(200).send("ok"); }
+      if (text === "/stars") { await send(chatId, "<b>⭐ Buy Telegram Stars</b>\n\n<b>50 Stars:</b> ₦2,500 / 2 USDT\n<b>100 Stars:</b> ₦4,500 / 3 USDT\n<b>250 Stars:</b> ₦10,500 / 7 USDT\n<b>500 Stars:</b> ₦19,500 / 13 USDT\n<b>1000 Stars:</b> ₦37,000 / 24 USDT", kbStars()); return res.status(200).send("ok"); }
       if (text === "/orders") {
         const list = Object.values(DB.orders).filter(o => String(o.userId) === String(userId));
         if (list.length === 0) { await send(chatId, "<b>📦 No Orders Yet</b>", kbMain(isAdmin(userId))); }
@@ -146,7 +172,7 @@ module.exports = async (req, res) => {
         await send(chatId, "<b>🔐 Admin Panel</b>\n\n👥 Users: " + Object.keys(DB.users).length + "\n📦 Total Orders: " + Object.keys(DB.orders).length + "\n⏳ Waiting Verify: " + pending, { inline_keyboard: [[{ text: "⏳ Pending Orders", callback_data: "admin_pending" }, { text: "📦 All Orders", callback_data: "admin_orders" }], [{ text: "📢 Broadcast", callback_data: "admin_broadcast" }], [{ text: "Back", callback_data: "back" }]] });
         return res.status(200).send("ok");
       }
-      if (text === "/help") { await send(chatId, "<b>How To Buy</b>\n\n1. Tap ⭐ Get Premium\n2. Choose Plan\n3. Pay with Naira or USDT\n4. Send receipt screenshot\n5. Admin verifies → You get Premium", kbMain(isAdmin(userId))); return res.status(200).send("ok"); }
+      if (text === "/help") { await send(chatId, "<b>How To Buy</b>\n\n1. Tap ⭐ Get Premium or ⭐ Buy Stars\n2. Choose Plan\n3. Pay with Naira or USDT\n4. Send receipt screenshot\n5. Admin verifies → You get it\n\nSupport: " + SUPPORT, kbMain(isAdmin(userId))); return res.status(200).send("ok"); }
     }
 
     if (u.callback_query) {
@@ -161,16 +187,17 @@ module.exports = async (req, res) => {
       const admin = isAdmin(userId);
 
       if (data === "back") { await edit(chatId, mid, txtMain(name), kbMain(admin)); await ans(q.id); return res.status(200).send("ok"); }
-      if (data === "buy" || data === "plans") { await edit(chatId, mid, "<b>💎 Choose Plan</b>\n\n<b>3 Months:</b> ₦26,000 / 16 USDT\n<b>6 Months:</b> ₦42,000 / 25 USDT\n<b>12 Months:</b> ₦68,000 / 42 USDT\n\n<blockquote>All plans are real Telegram Premium.</blockquote>", kbPlans()); await ans(q.id); return res.status(200).send("ok"); }
-      if (data === "howto") { await edit(chatId, mid, "<b>How To Buy</b>\n\n1. Tap ⭐ Get Premium\n2. Choose Plan\n3. Pay with Naira or USDT\n4. Send receipt screenshot\n5. Admin verifies → You get Premium\n\nSupport: " + SUPPORT, { inline_keyboard: [[{ text: "⭐ Get Premium", callback_data: "buy" }], [{ text: "Back", callback_data: "back" }]] }); await ans(q.id); return res.status(200).send("ok"); }
+      if (data === "buy" || data === "plans") { await edit(chatId, mid, "<b>💎 Choose Premium Plan</b>\n\n<b>3 Months:</b> ₦26,000 / 16 USDT\n<b>6 Months:</b> ₦42,000 / 25 USDT\n<b>12 Months:</b> ₦68,000 / 42 USDT\n\n<blockquote>All plans are real Telegram Premium.</blockquote>", kbPlans()); await ans(q.id); return res.status(200).send("ok"); }
+      if (data === "stars") { await edit(chatId, mid, "<b>⭐ Buy Telegram Stars</b>\n\n<b>50 Stars:</b> ₦2,500 / 2 USDT\n<b>100 Stars:</b> ₦4,500 / 3 USDT\n<b>250 Stars:</b> ₦10,500 / 7 USDT\n<b>500 Stars:</b> ₦19,500 / 13 USDT\n<b>1000 Stars:</b> ₦37,000 / 24 USDT\n\n<blockquote>Stars are sent to your account after payment verified.</blockquote>", kbStars()); await ans(q.id); return res.status(200).send("ok"); }
+      if (data === "howto") { await edit(chatId, mid, "<b>How To Buy</b>\n\n1. Tap ⭐ Get Premium or ⭐ Buy Stars\n2. Choose Plan\n3. Pay with Naira or USDT\n4. Send receipt screenshot\n5. Admin verifies → You get it\n\nSupport: " + SUPPORT, { inline_keyboard: [[{ text: "⭐ Get Premium", callback_data: "buy" }], [{ text: "⭐ Buy Stars", callback_data: "stars" }], [{ text: "🆘 Support", url: "https://t.me/anointedhubbot" }], [{ text: "Back", callback_data: "back" }]] }); await ans(q.id); return res.status(200).send("ok"); }
 
       if (data === "my_orders") {
         const list = Object.values(DB.orders).filter(o => String(o.userId) === String(userId));
-        if (list.length === 0) { await edit(chatId, mid, "<b>📦 No Orders Yet</b>\n\nTap ⭐ Get Premium to buy.", { inline_keyboard: [[{ text: "⭐ Get Premium", callback_data: "buy" }], [{ text: "Back", callback_data: "back" }]] }); }
+        if (list.length === 0) { await edit(chatId, mid, "<b>📦 No Orders Yet</b>\n\nTap ⭐ Get Premium to buy.", { inline_keyboard: [[{ text: "⭐ Get Premium", callback_data: "buy" }], [{ text: "⭐ Buy Stars", callback_data: "stars" }], [{ text: "Back", callback_data: "back" }]] }); }
         else {
           let t = "<b>📦 My Orders</b>\n\n";
           list.slice(-5).reverse().forEach(o => { let st = o.status === "approved" ? "✅ Delivered" : o.status === "rejected" ? "❌ Rejected" : o.status === "waiting_verify" ? "⏳ Verifying..." : "⏳ Waiting Payment"; t += "<b>" + o.id + "</b> - " + o.plan + " - " + st + "\n"; });
-          await edit(chatId, mid, t, { inline_keyboard: [[{ text: "⭐ Buy Again", callback_data: "buy" }], [{ text: "Back", callback_data: "back" }]] });
+          await edit(chatId, mid, t, { inline_keyboard: [[{ text: "⭐ Buy Again", callback_data: "buy" }], [{ text: "⭐ Buy Stars", callback_data: "stars" }], [{ text: "🆘 Support", url: "https://t.me/anointedhubbot" }], [{ text: "Back", callback_data: "back" }]] });
         }
         await ans(q.id); return res.status(200).send("ok");
       }
@@ -180,32 +207,59 @@ module.exports = async (req, res) => {
         const plan = PLANS[planKey];
         if (!plan) { await ans(q.id); return res.status(200).send("ok"); }
         DB.pendingPlan[userId] = planKey;
-        await edit(chatId, mid, "<b>💎 " + plan.label + "</b>\n\n<blockquote>Choose payment method:</blockquote>", kbPay(planKey));
+        await edit(chatId, mid, "<b>💎 " + plan.label + "</b>\n\n<blockquote>Choose payment method:</blockquote>", kbPay(planKey, false));
+        await ans(q.id); return res.status(200).send("ok");
+      }
+
+      if (data.startsWith("star_")) {
+        const planKey = data.replace("star_", "");
+        const plan = STAR_PLANS[planKey];
+        if (!plan) { await ans(q.id); return res.status(200).send("ok"); }
+        DB.pendingPlan[userId] = planKey;
+        await edit(chatId, mid, "<b>⭐ " + plan.label + "</b>\n\n<blockquote>Choose payment method:</blockquote>", kbPay(planKey, true));
         await ans(q.id); return res.status(200).send("ok");
       }
 
       if (data.startsWith("pay_naira_")) {
         const planKey = data.replace("pay_naira_", "");
         const plan = PLANS[planKey];
-        const oid = newOrder(userId, planKey, "Naira");
+        const oid = newOrder(userId, planKey, "Naira", false);
         DB.waitReceipt[userId] = oid;
-        await edit(chatId, mid, "<b>🇳🇬 Pay with Naira</b>\n\nOrder: <code>" + oid + "</code>\nPlan: " + plan.name + "\nAmount: <b>₦" + plan.naira.toLocaleString() + "</b>\n\n<b>Send money to:</b>\nBank Name: <code>" + NAIRA_BANK + "</code>\nAccount Number: <tg-spoiler><code>" + NAIRA_NUMBER + "</code></tg-spoiler>\nAccount Name: <code>" + NAIRA_NAME + "</code>\n\n<blockquote>Tap account number to reveal & copy.\nAfter payment, send receipt screenshot here.</blockquote>\n\n<i>⏳ Loading will continue until admin verifies.</i>", { inline_keyboard: [[{ text: "✅ I Have Paid - Send Receipt", callback_data: "sent_receipt_" + oid }], [{ text: "🆘 Support", url: "https://t.me/anointedhubbot" }], [{ text: "Back", callback_data: "plans" }]] });
+        await edit(chatId, mid, "<b>🇳🇬 Pay with Naira</b>\n\nOrder: <code>" + oid + "</code>\nItem: " + plan.name + "\nAmount: <b>₦" + plan.naira.toLocaleString() + "</b>\n\n<b>Send money to:</b>\nBank Name: <code>" + NAIRA_BANK + "</code>\nAccount Number: <tg-spoiler><code>" + NAIRA_NUMBER + "</code></tg-spoiler>\nAccount Name: <code>" + NAIRA_NAME + "</code>\n\n<blockquote>Tap account number to reveal & copy.\nAfter payment, send receipt screenshot here.</blockquote>\n\n<i>⏳ Loading will continue until admin verifies.</i>", { inline_keyboard: [[{ text: "✅ I Have Paid - Send Receipt", callback_data: "sent_receipt_" + oid }], [{ text: "🆘 Support", url: "https://t.me/anointedhubbot" }], [{ text: "Back", callback_data: "plans" }]] });
         await ans(q.id); return res.status(200).send("ok");
       }
 
       if (data.startsWith("pay_usdt_")) {
         const planKey = data.replace("pay_usdt_", "");
         const plan = PLANS[planKey];
-        const oid = newOrder(userId, planKey, "USDT");
+        const oid = newOrder(userId, planKey, "USDT", false);
         DB.waitReceipt[userId] = oid;
-        await edit(chatId, mid, "<b>💵 Pay with USDT</b>\n\nOrder: <code>" + oid + "</code>\nPlan: " + plan.name + "\nAmount: <b>" + plan.usdt + " USDT</b> (TON Network)\n\n<b>Send USDT to:</b>\nWallet: <tg-spoiler><code>" + USDT_WALLET + "</code></tg-spoiler>\n\n<blockquote>Tap wallet to reveal & copy.\nSend exactly " + plan.usdt + " USDT.\nAfter payment, send receipt screenshot here.</blockquote>", { inline_keyboard: [[{ text: "✅ I Have Paid - Send Receipt", callback_data: "sent_receipt_" + oid }], [{ text: "🆘 Support", url: "https://t.me/anointedhubbot" }], [{ text: "Back", callback_data: "plans" }]] });
+        await edit(chatId, mid, "<b>💵 Pay with USDT</b>\n\nOrder: <code>" + oid + "</code>\nItem: " + plan.name + "\nAmount: <b>" + plan.usdt + " USDT</b> (TON Network)\n\n<b>Send USDT to:</b>\nWallet: <tg-spoiler><code>" + USDT_WALLET + "</code></tg-spoiler>\n\n<blockquote>Tap wallet to reveal & copy.\nSend exactly " + plan.usdt + " USDT.\nAfter payment, send receipt screenshot here.</blockquote>", { inline_keyboard: [[{ text: "✅ I Have Paid - Send Receipt", callback_data: "sent_receipt_" + oid }], [{ text: "🆘 Support", url: "https://t.me/anointedhubbot" }], [{ text: "Back", callback_data: "plans" }]] });
+        await ans(q.id); return res.status(200).send("ok");
+      }
+
+      if (data.startsWith("pay_star_naira_")) {
+        const planKey = data.replace("pay_star_naira_", "");
+        const plan = STAR_PLANS[planKey];
+        const oid = newOrder(userId, planKey, "Naira", true);
+        DB.waitReceipt[userId] = oid;
+        await edit(chatId, mid, "<b>🇳🇬 Pay with Naira - Stars</b>\n\nOrder: <code>" + oid + "</code>\nItem: " + plan.name + "\nAmount: <b>₦" + plan.naira.toLocaleString() + "</b>\n\n<b>Send money to:</b>\nBank Name: <code>" + NAIRA_BANK + "</code>\nAccount Number: <tg-spoiler><code>" + NAIRA_NUMBER + "</code></tg-spoiler>\nAccount Name: <code>" + NAIRA_NAME + "</code>\n\n<blockquote>Tap account number to reveal & copy.\nAfter payment, send receipt screenshot here.</blockquote>\n\n<i>⏳ Loading will continue until admin verifies.</i>", { inline_keyboard: [[{ text: "✅ I Have Paid - Send Receipt", callback_data: "sent_receipt_" + oid }], [{ text: "🆘 Support", url: "https://t.me/anointedhubbot" }], [{ text: "Back", callback_data: "stars" }]] });
+        await ans(q.id); return res.status(200).send("ok");
+      }
+
+      if (data.startsWith("pay_star_usdt_")) {
+        const planKey = data.replace("pay_star_usdt_", "");
+        const plan = STAR_PLANS[planKey];
+        const oid = newOrder(userId, planKey, "USDT", true);
+        DB.waitReceipt[userId] = oid;
+        await edit(chatId, mid, "<b>💵 Pay with USDT - Stars</b>\n\nOrder: <code>" + oid + "</code>\nItem: " + plan.name + "\nAmount: <b>" + plan.usdt + " USDT</b> (TON Network)\n\n<b>Send USDT to:</b>\nWallet: <tg-spoiler><code>" + USDT_WALLET + "</code></tg-spoiler>\n\n<blockquote>Tap wallet to reveal & copy.\nSend exactly " + plan.usdt + " USDT.\nAfter payment, send receipt screenshot here.</blockquote>", { inline_keyboard: [[{ text: "✅ I Have Paid - Send Receipt", callback_data: "sent_receipt_" + oid }], [{ text: "🆘 Support", url: "https://t.me/anointedhubbot" }], [{ text: "Back", callback_data: "stars" }]] });
         await ans(q.id); return res.status(200).send("ok");
       }
 
       if (data.startsWith("sent_receipt_")) {
         const oid = data.replace("sent_receipt_", "");
         DB.waitReceipt[userId] = oid;
-        await edit(chatId, mid, "<b>📸 Send Receipt Now</b>\n\nOrder: <code>" + oid + "</code>\n\n<blockquote>Send screenshot of your payment here.\nLoading will continue until admin verifies.</blockquote>", { inline_keyboard: [[{ text: "Back", callback_data: "back" }]] });
+        await edit(chatId, mid, "<b>📸 Send Receipt Now</b>\n\nOrder: <code>" + oid + "</code>\n\n<blockquote>Send screenshot of your payment here.\nLoading will continue until admin verifies.</blockquote>", { inline_keyboard: [[{ text: "🆘 Support", url: "https://t.me/anointedhubbot" }], [{ text: "Back", callback_data: "back" }]] });
         await ans(q.id); return res.status(200).send("ok");
       }
 
@@ -220,7 +274,7 @@ module.exports = async (req, res) => {
         if (list.length === 0) { await edit(chatId, mid, "<b>⏳ No Pending Orders</b>", { inline_keyboard: [[{ text: "Back", callback_data: "admin" }]] }); }
         else {
           let t = "<b>⏳ Pending Orders (" + list.length + ")</b>\n\n";
-          list.forEach(o => { t += "<b>" + o.id + "</b> - " + o.plan + " - " + o.method + " - " + (DB.users[o.userId] ? DB.users[o.userId].username : o.userId) + "\n"; });
+          list.forEach(o => { t += "<b>" + o.id + "</b> - " + o.type + " - " + o.plan + " - " + o.method + " - " + (DB.users[o.userId] ? DB.users[o.userId].username : o.userId) + "\n"; });
           let kb = list.slice(0, 5).map(o => [{ text: "✅ " + o.id + " Approve", callback_data: "approve_" + o.id }, { text: "❌ Reject", callback_data: "reject_" + o.id }]);
           kb.push([{ text: "Back", callback_data: "admin" }]);
           await edit(chatId, mid, t, { inline_keyboard: kb });
@@ -231,7 +285,7 @@ module.exports = async (req, res) => {
       if (data === "admin_orders" && admin) {
         const list = Object.values(DB.orders).slice(-10).reverse();
         if (list.length === 0) { await edit(chatId, mid, "<b>📦 No Orders Yet</b>", { inline_keyboard: [[{ text: "Back", callback_data: "admin" }]] }); }
-        else { let t = "<b>📦 All Orders</b>\n\n"; list.forEach(o => { t += "<b>" + o.id + "</b> - " + o.plan + " - " + o.status + "\n"; }); await edit(chatId, mid, t, { inline_keyboard: [[{ text: "Back", callback_data: "admin" }]] }); }
+        else { let t = "<b>📦 All Orders</b>\n\n"; list.forEach(o => { t += "<b>" + o.id + "</b> - " + o.type + " - " + o.plan + " - " + o.status + "\n"; }); await edit(chatId, mid, t, { inline_keyboard: [[{ text: "Back", callback_data: "admin" }]] }); }
         await ans(q.id); return res.status(200).send("ok");
       }
 
@@ -247,7 +301,8 @@ module.exports = async (req, res) => {
         if (!order) { await ans(q.id, "Order not found"); return res.status(200).send("ok"); }
         order.status = "approved";
         await edit(chatId, mid, "<b>✅ Order Approved</b>\n\nOrder: <code>" + oid + "</code>", { inline_keyboard: [[{ text: "Back", callback_data: "admin" }]] });
-        await send(order.userId, "<b>✅ Payment Verified! Premium Delivered!</b>\n\nOrder: <code>" + oid + "</code>\nPlan: " + order.plan + "\n\n<blockquote>Your Telegram Premium is now active!\nGo to Settings > Telegram Premium to confirm.\n\nThank you for buying from PremiumNest 💎</blockquote>", { inline_keyboard: [[{ text: "⭐ Buy Again", callback_data: "buy" }], [{ text: "📢 Channel", url: "https://t.me/PremiumNestNG" }]] });
+        let msg = order.type === "Stars" ? "<b>✅ Payment Verified! Stars Delivered!</b>\n\nOrder: <code>" + oid + "</code>\nStars: " + order.plan + "\n\n<blockquote>Your Telegram Stars have been sent!\nCheck your Stars balance in Settings.\n\nThank you for buying from PremiumNest ⭐</blockquote>" : "<b>✅ Payment Verified! Premium Delivered!</b>\n\nOrder: <code>" + oid + "</code>\nPlan: " + order.plan + "\n\n<blockquote>Your Telegram Premium is now active!\nGo to Settings > Telegram Premium to confirm.\n\nThank you for buying from PremiumNest 💎</blockquote>";
+        await send(order.userId, msg, { inline_keyboard: [[{ text: "⭐ Buy Again", callback_data: "buy" }], [{ text: "⭐ Buy Stars", callback_data: "stars" }], [{ text: "🆘 Support", url: "https://t.me/anointedhubbot" }], [{ text: "📢 Channel", url: "https://t.me/PremiumNestNG" }]] });
         await ans(q.id, "Approved");
         return res.status(200).send("ok");
       }
@@ -258,7 +313,7 @@ module.exports = async (req, res) => {
         if (!order) { await ans(q.id, "Order not found"); return res.status(200).send("ok"); }
         order.status = "rejected";
         await edit(chatId, mid, "<b>❌ Order Rejected</b>\n\nOrder: <code>" + oid + "</code>", { inline_keyboard: [[{ text: "Back", callback_data: "admin" }]] });
-        await send(order.userId, "<b>❌ Payment Not Confirmed</b>\n\nOrder: <code>" + oid + "</code>\n\n<blockquote>Your payment could not be verified.\nPlease contact support " + SUPPORT + " with your receipt.</blockquote>", { inline_keyboard: [[{ text: "🆘 Support", url: "https://t.me/anointedhubbot" }]] });
+        await send(order.userId, "<b>❌ Payment Not Confirmed</b>\n\nOrder: <code>" + oid + "</code>\n\n<blockquote>Your payment could not be verified.\nPlease message @anointedhubbot with your receipt.</blockquote>", { inline_keyboard: [[{ text: "🆘 Support", url: "https://t.me/anointedhubbot" }], [{ text: "⭐ Buy Again", callback_data: "buy" }]] });
         await ans(q.id, "Rejected");
         return res.status(200).send("ok");
       }
