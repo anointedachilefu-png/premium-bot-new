@@ -24,10 +24,13 @@ function log(t,uid,name,x){DB.activity.unshift({t,uid:String(uid),name:name||"",
 function user(id,name){id=String(id);if(!DB.users[id])DB.users[id]={id,name:name||""};if(name)DB.users[id].name=name;return DB.users[id]}
 function mainKb(){return{inline_keyboard:[
 [{text:"💎 𝖯𝖱𝖤𝖬𝖨𝖴𝖬",callback_data:"premium"},{text:"⭐ 𝖲𝖳𝖠𝖱𝖲",callback_data:"stars"}],
-[{text:"📖 𝖧𝖮𝖶 𝖳𝖮 𝖡𝖴𝖸",callback_data:"how"},{text:"🛟 𝖲𝖴𝖯𝖯𝖮𝖱𝖳",callback_data:"support"}]
+[{text:"📖 𝖧𝖮𝖶 𝖳𝖮 𝖡𝖴𝖸",callback_data:"how"},{text:"🎧 𝖲𝖴𝖯𝖯𝖮𝖱𝖳",callback_data:"support"}]
 ]}}
-function mainTxt(name){return "<b>💎 "+BOT_NAME+"</b> ✅\n\nHi "+name+" 👋\n\n<blockquote>Buy Premium and Stars fast</blockquote>"}
-function howTxt(){return "<b>📖 𝖧𝖮𝖶 𝖳𝖮 𝖡𝖴𝖸</b>\n\n<blockquote>1. Choose Premium or Stars\n2. Choose plan\n3. Choose NAIRA or USDT\n4. Pay\n5. Send receipt here\n6. Wait approval</blockquote>"}
+function mainTxt(name){return "<b>💎 "+BOT_NAME+"</b> ✅\n\nHi "+name+" 👋\n\n<blockquote>Buy Telegram Premium and Stars fast, safe and cheap here 💎⭐</blockquote>"}
+function howTxt(){return "<b>📖 𝖧𝖮𝖶 𝖳𝖮 𝖡𝖴𝖸</b>\n\n<blockquote>1. Choose Premium or Stars\n2. Choose your plan\n3. Choose NAIRA or USDT\n4. Make payment\n5. Send receipt here\n6. Wait for approval ✅</blockquote>"}
+function premiumTxt(){return "<b>💎 𝖯𝖱𝖤𝖬𝖨𝖴𝖬</b>\n\n<blockquote>Choose Premium duration below 👇💎</blockquote>"}
+function starsTxt(){return "<b>⭐ 𝖲𝖳𝖠𝖱𝖲</b>\n\n<blockquote>Choose Stars amount below 👇⭐</blockquote>"}
+function supportTxt(){return "<b>🎧 𝖲𝖴𝖯𝖯𝖮𝖱𝖳</b>\n\n<blockquote>Type your problem here, we go reply you inside bot 🎧</blockquote>"}
 function premiumKb(){return{inline_keyboard:[
 [{text:"💎 3 𝖬𝖮𝖭𝖳𝖧𝖲",callback_data:"item_p3"},{text:"💎 6 𝖬𝖮𝖭𝖳𝖧𝖲",callback_data:"item_p6"}],
 [{text:"💎 12 𝖬𝖮𝖭𝖳𝖧𝖲",callback_data:"item_p12"},BACK]
@@ -43,10 +46,10 @@ function methodKb(k){return{inline_keyboard:[
 [{text:"🇳🇬 𝖭𝖠𝖨𝖱𝖠",callback_data:"pay_naira_"+k},{text:"💲 𝖴𝖲𝖣𝖳",callback_data:"pay_usdt_"+k}],
 [BACK]
 ]}}
-function methodTxt(item){return "<b>"+item.label+"</b>\n\n<blockquote>Choose payment method</blockquote>"}
-function nairaTxt(item){return "<b>💳 𝖯𝖠𝖸 𝖶𝖨𝖳𝖧 𝖭𝖠𝖨𝖱𝖠</b>\n\n<blockquote>"+item.label+"\n"+item.naira+"</blockquote>\n\nTap to reveal 👇\n<b>Account Number:</b> <tg-spoiler>"+ACCOUNT.number+"</tg-spoiler>\n<b>Bank:</b> <tg-spoiler>"+ACCOUNT.bank+"</tg-spoiler>\n<b>Account Name:</b> <tg-spoiler>"+ACCOUNT.name+"</tg-spoiler>\n\n<blockquote>Send receipt photo here after payment</blockquote>"}
-function usdtTxt(item){return "<b>💳 𝖯𝖠𝖸 𝖶𝖨𝖳𝖧 𝖴𝖲𝖣𝖳</b>\n\n<blockquote>"+item.label+"\n"+item.usdt+"</blockquote>\n\nTap to reveal 👇\n<b>USDT Wallet:</b>\n<tg-spoiler>"+USDT_WALLET+"</tg-spoiler>\n\n<blockquote>Send receipt photo here after payment</blockquote>"}
-async function setCommands(T){await call(T,"setMyCommands",{commands:[{command:"start",description:"💎 Start bot"},{command:"premium",description:"💎 Buy Premium"},{command:"stars",description:"⭐ Buy Stars"},{command:"support",description:"🛟 Support"}]})}
+function methodTxt(item){return "<b>"+item.label+"</b>\n\n<blockquote>Choose payment method, NAIRA or USDT 👇</blockquote>"}
+function nairaTxt(item){return "<b>💳 𝖯𝖠𝖸 𝖶𝖨𝖳𝖧 𝖭𝖠𝖨𝖱𝖠</b>\n\n<blockquote>"+item.label+"  •  "+item.naira+"\nPay to the account below 👇</blockquote>\n\nTap to reveal 👇\n<b>Account Number:</b> <tg-spoiler>"+ACCOUNT.number+"</tg-spoiler>\n<b>Bank:</b> <tg-spoiler>"+ACCOUNT.bank+"</tg-spoiler>\n<b>Account Name:</b> <tg-spoiler>"+ACCOUNT.name+"</tg-spoiler>\n\n<blockquote>Send receipt photo here after payment ✅</blockquote>"}
+function usdtTxt(item){return "<b>💳 𝖯𝖠𝖸 𝖶𝖨𝖳𝖧 𝖴𝖲𝖣𝖳</b>\n\n<blockquote>"+item.label+"  •  "+item.usdt+"\nPay to the wallet below 👇</blockquote>\n\nTap to reveal 👇\n<b>USDT Wallet:</b>\n<tg-spoiler>"+USDT_WALLET+"</tg-spoiler>\n\n<blockquote>Send receipt photo here after payment ✅</blockquote>"}
+async function setCommands(T){await call(T,"setMyCommands",{commands:[{command:"start",description:"💎 Start bot"},{command:"premium",description:"💎 Buy Premium"},{command:"stars",description:"⭐ Buy Stars"},{command:"support",description:"🎧 Support"}]})}
 export default async function handler(req,res){
 try{
  const T=process.env.BOT_TOKEN||"";
@@ -68,26 +71,26 @@ try{
   if(text==="/cancel"||text==="/menu"){delete DB.waitReceipt[uid];delete DB.waitSupport[uid];await send(chatId,mainTxt(name),mainKb());return res.status(200).send("ok")}
   if(isAdmin(uid)&&text==="/admin"){await send(chatId,"<b>🔐 𝖠𝖣𝖬𝖨𝖭</b>\n\n👥 Users: "+Object.keys(DB.users).length+"\n\n<code>/approve USER_ID</code>\n<code>/broadcast message</code>",{inline_keyboard:[[BACK]]});return res.status(200).send("ok")}
   if(isAdmin(uid)&&text.startsWith("/broadcast")){let msg=text.replace("/broadcast","").trim();for(const id of Object.keys(DB.users))await send(id,"<b>📢 𝖠𝖭𝖭𝖮𝖴𝖭𝖢𝖤𝖬𝖤𝖭𝖳</b>\n\n<blockquote>"+msg+"</blockquote>",mainKb());await send(chatId,"<b>✅ 𝖡𝖱𝖮𝖠𝖣𝖢𝖠𝖲𝖳 𝖲𝖤𝖭𝖳</b>");return res.status(200).send("ok")}
-  if(isAdmin(uid)&&text.startsWith("/approve")){let id=text.split(" ")[1];await send(id,"<b>✅ 𝖯𝖠𝖸𝖬𝖤𝖭𝖳 𝖠𝖯𝖯𝖱𝖮𝖵𝖤𝖣</b>\n\n<blockquote>Your order don confirm. Activation go happen shortly.</blockquote>",mainKb());await send(chatId,"<b>✅ 𝖠𝖯𝖯𝖱𝖮𝖵𝖤𝖣 "+id+"</b>");return res.status(200).send("ok")}
-  if(isAdmin(uid)&&text.startsWith("/reply")){let p=text.split(" "),id=p[1],msg=p.slice(2).join(" ");await send(id,"<b>🛟 𝖲𝖴𝖯𝖯𝖮𝖱𝖳 𝖱𝖤𝖯𝖫𝖸</b>\n\n<blockquote>"+msg+"</blockquote>",mainKb());await send(chatId,"<b>✅ 𝖱𝖤𝖯𝖫𝖨𝖤𝖣</b>");return res.status(200).send("ok")}
+  if(isAdmin(uid)&&text.startsWith("/approve")){let id=text.split(" ")[1];await send(id,"<b>✅ 𝖯𝖠𝖸𝖬𝖤𝖭𝖳 𝖠𝖯𝖯𝖱𝖮𝖵𝖤𝖣</b>\n\n<blockquote>Your order don confirm. Activation go happen shortly ✅</blockquote>",mainKb());await send(chatId,"<b>✅ 𝖠𝖯𝖯𝖱𝖮𝖵𝖤𝖣 "+id+"</b>");return res.status(200).send("ok")}
+  if(isAdmin(uid)&&text.startsWith("/reply")){let p=text.split(" "),id=p[1],msg=p.slice(2).join(" ");await send(id,"<b>🎧 𝖲𝖴𝖯𝖯𝖮𝖱𝖳 𝖱𝖤𝖯𝖫𝖸</b>\n\n<blockquote>"+msg+"</blockquote>",mainKb());await send(chatId,"<b>✅ 𝖱𝖤𝖯𝖫𝖨𝖤𝖣</b>");return res.status(200).send("ok")}
   if(DB.waitSupport[uid]&&(text||m.photo)){
    delete DB.waitSupport[uid];
-   await send(chatId,"<b>✅ 𝖲𝖤𝖭𝖳</b>\n\n<blockquote>Wait for reply here inside bot.</blockquote>",mainKb());
-   if(m.photo)await call(T,"sendPhoto",{chat_id:ADMIN_ID,photo:m.photo[m.photo.length-1].file_id,caption:"<b>🛟 𝖲𝖴𝖯𝖯𝖮𝖱𝖳</b>\nFrom: "+name+" <code>"+uid+"</code>\n\n<code>/reply "+uid+" your message</code>",parse_mode:"HTML"});
-   else await send(ADMIN_ID,"<b>🛟 𝖲𝖴𝖯𝖯𝖮𝖱𝖳</b>\nFrom: "+name+" <code>"+uid+"</code>\n\n<blockquote>"+text+"</blockquote>\n\n<code>/reply "+uid+" your message</code>");
+   await send(chatId,"<b>✅ 𝖲𝖤𝖭𝖳</b>\n\n<blockquote>Wait for reply here inside bot 🎧</blockquote>",mainKb());
+   if(m.photo)await call(T,"sendPhoto",{chat_id:ADMIN_ID,photo:m.photo[m.photo.length-1].file_id,caption:"<b>🎧 𝖲𝖴𝖯𝖯𝖮𝖱𝖳</b>\nFrom: "+name+" <code>"+uid+"</code>\n\n<code>/reply "+uid+" your message</code>",parse_mode:"HTML"});
+   else await send(ADMIN_ID,"<b>🎧 𝖲𝖴𝖯𝖯𝖮𝖱𝖳</b>\nFrom: "+name+" <code>"+uid+"</code>\n\n<blockquote>"+text+"</blockquote>\n\n<code>/reply "+uid+" your message</code>");
    return res.status(200).send("ok");
   }
   if(DB.waitReceipt[uid]&&(m.photo||text)){
    let item=DB.waitReceipt[uid];delete DB.waitReceipt[uid];
-   await send(chatId,"<b>✅ 𝖱𝖤𝖢𝖤𝖨𝖯𝖳 𝖱𝖤𝖢𝖤𝖨𝖵𝖤𝖣</b>\n\n<blockquote>"+item+"\nWait for approval here.</blockquote>",mainKb());
+   await send(chatId,"<b>✅ 𝖱𝖤𝖢𝖤𝖨𝖯𝖳 𝖱𝖤𝖢𝖤𝖨𝖵𝖤𝖣</b>\n\n<blockquote>"+item+"\nWait for approval here ✅</blockquote>",mainKb());
    if(m.photo)await call(T,"sendPhoto",{chat_id:ADMIN_ID,photo:m.photo[m.photo.length-1].file_id,caption:"<b>💳 𝖯𝖠𝖸𝖬𝖤𝖭𝖳</b>\n"+item+"\nFrom: "+name+" <code>"+uid+"</code>\n\n<code>/approve "+uid+"</code>",parse_mode:"HTML"});
    else await send(ADMIN_ID,"<b>💳 𝖯𝖠𝖸𝖬𝖤𝖭𝖳</b>\n"+item+"\nFrom: "+name+" <code>"+uid+"</code>\n\n<blockquote>"+text+"</blockquote>\n\n<code>/approve "+uid+"</code>");
    return res.status(200).send("ok");
   }
   if(text.startsWith("/start")){setCommands(T);log("start",uid,name);await send(chatId,mainTxt(name),mainKb());return res.status(200).send("ok")}
-  if(text==="/premium"){await send(chatId,"<b>💎 𝖯𝖱𝖤𝖬𝖨𝖴𝖬</b>\n\n<blockquote>Choose duration</blockquote>",premiumKb());return res.status(200).send("ok")}
-  if(text==="/stars"){await send(chatId,"<b>⭐ 𝖲𝖳𝖠𝖱𝖲</b>\n\n<blockquote>Choose amount</blockquote>",starsKb());return res.status(200).send("ok")}
-  if(text==="/support"){DB.waitSupport[uid]=true;await send(chatId,"<b>🛟 𝖲𝖴𝖯𝖯𝖮𝖱𝖳</b>\n\n<blockquote>Type your problem here</blockquote>",{inline_keyboard:[[BACK]]});return res.status(200).send("ok")}
+  if(text==="/premium"){await send(chatId,premiumTxt(),premiumKb());return res.status(200).send("ok")}
+  if(text==="/stars"){await send(chatId,starsTxt(),starsKb());return res.status(200).send("ok")}
+  if(text==="/support"){DB.waitSupport[uid]=true;await send(chatId,supportTxt(),{inline_keyboard:[[BACK]]});return res.status(200).send("ok")}
   if(text&&!text.startsWith("/")){await send(chatId,mainTxt(name),mainKb());return res.status(200).send("ok")}
  }
  if(u.callback_query){
@@ -95,9 +98,9 @@ try{
   user(uid,name);
   if(data==="back"){delete DB.waitReceipt[uid];delete DB.waitSupport[uid];await edit(chatId,mid,mainTxt(name),mainKb());return res.status(200).send("ok")}
   if(data==="how"){await edit(chatId,mid,howTxt(),{inline_keyboard:[[BACK]]});return res.status(200).send("ok")}
-  if(data==="premium"){await edit(chatId,mid,"<b>💎 𝖯𝖱𝖤𝖬𝖨𝖴𝖬</b>\n\n<blockquote>Choose duration</blockquote>",premiumKb());return res.status(200).send("ok")}
-  if(data==="stars"){await edit(chatId,mid,"<b>⭐ 𝖲𝖳𝖠𝖱𝖲</b>\n\n<blockquote>Choose amount</blockquote>",starsKb());return res.status(200).send("ok")}
-  if(data==="support"){DB.waitSupport[uid]=true;await edit(chatId,mid,"<b>🛟 𝖲𝖴𝖯𝖯𝖮𝖱𝖳</b>\n\n<blockquote>Type your problem here</blockquote>",{inline_keyboard:[[BACK]]});return res.status(200).send("ok")}
+  if(data==="premium"){await edit(chatId,mid,premiumTxt(),premiumKb());return res.status(200).send("ok")}
+  if(data==="stars"){await edit(chatId,mid,starsTxt(),starsKb());return res.status(200).send("ok")}
+  if(data==="support"){DB.waitSupport[uid]=true;await edit(chatId,mid,supportTxt(),{inline_keyboard:[[BACK]]});return res.status(200).send("ok")}
   if(data.startsWith("item_")){
    let k=data.replace("item_",""),item=ITEMS[k];
    if(item)await edit(chatId,mid,methodTxt(item),methodKb(k));
